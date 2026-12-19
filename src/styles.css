@@ -2,10 +2,10 @@
 
 :root {
   --color-background: #1e1410;
-  --color-parchment: #f6ecd4;
+  --color-parchment: #efdcae;
   --color-ink: #2b1d12;
   --color-border: #b89b6a;
-  --color-tag: #e6d3a8;
+  --color-tag: #d9bf86;
   --color-accent: #5a1e8c;
   --color-link: #3d1a78;
   --color-button: #2c3e8f;
@@ -13,7 +13,7 @@
   --color-danger: #a3241b;
   --color-focus: #f2b632;
   --font-body: Georgia, 'Times New Roman', serif;
-  --font-display: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --font-display: 'IM Fell English SC', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
 }
 
 *,
@@ -34,11 +34,27 @@ body {
   font-size: 1rem;
   line-height: 1.5;
   color: var(--color-ink);
-  background-color: var(--color-background);
-  background-image: radial-gradient(circle at 50% 0%, #3b2618 0%, var(--color-background) 70%);
-  background-attachment: fixed;
+  background-color: var(--color-parchment);
+  background-image:
+    radial-gradient(ellipse at center, transparent 55%, rgb(92 52 18 / 45%) 100%),
+    url('./images/parchment.svg');
+  background-attachment: fixed, scroll;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Parchment texture for the header and item cards. Kept here (not in component CSS)
+   so the build bundles the image and its URL works under the GitHub Pages subpath. */
+.top-bar,
+.product {
+  background-color: var(--color-parchment);
+  background-image: url('./images/parchment.svg');
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
 }
 
 select {
