@@ -20,3 +20,32 @@ describe('saveDcForLevel', () => {
     ]);
   });
 });
+
+describe('spellUrl edge cases', () => {
+  it('collapses runs of punctuation and spaces into one hyphen', () => {
+    expect(spellUrl('Tasha’s  Hideous -- Laughter')).toBe(
+      'https://www.dndbeyond.com/spells/tasha-s-hideous-laughter',
+    );
+  });
+
+  it('trims leading and trailing separators', () => {
+    expect(spellUrl('  Fireball! ')).toBe('https://www.dndbeyond.com/spells/fireball');
+  });
+
+  it('keeps digits', () => {
+    expect(spellUrl('Spell 9')).toBe('https://www.dndbeyond.com/spells/spell-9');
+  });
+});
+
+describe('saveDcForLevel boundaries', () => {
+  it('changes DC exactly at levels 3, 5, 7 and 9', () => {
+    expect(saveDcForLevel(2)).toBe(13);
+    expect(saveDcForLevel(3)).toBe(15);
+    expect(saveDcForLevel(4)).toBe(15);
+    expect(saveDcForLevel(5)).toBe(17);
+    expect(saveDcForLevel(6)).toBe(17);
+    expect(saveDcForLevel(7)).toBe(18);
+    expect(saveDcForLevel(8)).toBe(18);
+    expect(saveDcForLevel(9)).toBe(19);
+  });
+});

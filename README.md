@@ -26,6 +26,8 @@ npm test         # unit tests
 npm run build    # production build in dist/dndmagicshop/browser
 ```
 
+The CI workflow runs the unit tests and a build on every pull request and push to `master`. The deploy workflow runs the tests too, so a failing test never reaches GitHub Pages.
+
 To host the build under a sub-path, such as GitHub Pages at `/dndmagicshop/`, build with `npx ng build --base-href /dndmagicshop/`.
 
 ## Hosting (GitHub Pages)
