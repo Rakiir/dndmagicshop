@@ -1,5 +1,9 @@
 # D&D Magic Shop
 
+[![Open the shop](https://img.shields.io/badge/%F0%9F%A7%99_Open_the_shop-rakiir.github.io%2Fdndmagicshop-6f42c1?style=for-the-badge)](https://rakiir.github.io/dndmagicshop/)
+
+**Play it now: https://rakiir.github.io/dndmagicshop/** (free, hosted on GitHub Pages, works on phones too)
+
 A DM tool for D&D 5e, written in Angular. It generates 10 random magic items, each bound to one of **361 spells**, for a shop your players can visit. Clicking an item's name opens the spell's page on D&D Beyond.
 
 The app runs entirely in the browser. There is no backend or database, so the built files can be hosted on any static host (GitHub Pages, Netlify, an S3 bucket, and so on).
@@ -23,3 +27,9 @@ npm run build    # production build in dist/dndmagicshop/browser
 ```
 
 To host the build under a sub-path, such as GitHub Pages at `/dndmagicshop/`, build with `npx ng build --base-href /dndmagicshop/`.
+
+## Hosting (GitHub Pages)
+
+The live site is rebuilt and published automatically by `.github/workflows/deploy-pages.yml` on every push to `master`. It costs nothing for a public repository.
+
+One-time setup: in the repo go to **Settings → Pages** and set **Source** to **GitHub Actions**. After that, any push to `master` (or a manual run from the **Actions** tab) updates the site within a minute or two. In a fork, the site appears at `https://<your-username>.github.io/dndmagicshop/`.
