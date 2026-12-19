@@ -1,19 +1,22 @@
 /* Global styles and theme colors. Every text/background pair below meets WCAG AA contrast. */
 
 :root {
+  /* The page is always parchment, so opt out of browsers' automatic dark mode. */
+  color-scheme: only light;
   --color-background: #1e1410;
   --color-parchment: #efdcae;
-  --color-ink: #2b1d12;
+  --color-ink: #1a120b;
   --color-border: #b89b6a;
   --color-tag: #d9bf86;
   --color-accent: #5a1e8c;
-  --color-link: #3d1a78;
+  --color-link: #1a120b;
   --color-button: #2c3e8f;
   --color-button-text: #ffffff;
   --color-danger: #a3241b;
   --color-focus: #f2b632;
   --font-body: Georgia, 'Times New Roman', serif;
-  --font-display: 'IM Fell English SC', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --font-display: Fondamento, 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --font-title: 'Uncial Antiqua', Fondamento, 'Palatino Linotype', Palatino, Georgia, serif;
 }
 
 *,
