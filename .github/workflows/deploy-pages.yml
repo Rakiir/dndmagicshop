@@ -1,5 +1,6 @@
 # Builds the shop and publishes it to GitHub Pages (free for public repos).
 # Runs on every push to master, or by hand from the Actions tab.
+# The unit tests run first, so a failing test never gets deployed.
 name: Deploy to GitHub Pages
 
 on:
@@ -26,6 +27,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Unit tests (a failure stops the deploy)
+        run: npm test -- --watch=false
       - name: Build for https://<owner>.github.io/<repo>/
         run: npx ng build --base-href "/${{ github.event.repository.name }}/"
       - uses: actions/configure-pages@v6
