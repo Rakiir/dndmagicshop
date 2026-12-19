@@ -1,0 +1,63 @@
+<header class="top-bar">
+  <div class="top-bar__inner">
+    <div class="top-bar__intro">
+      <h1 class="top-bar__title">Magic Shop</h1>
+      <p class="top-bar__greeting">
+        <span class="top-bar__speaker">Shop owner:</span> “{{ shop.greeting() }}”
+      </p>
+    </div>
+
+    <div class="top-bar__controls">
+      <fieldset class="level-range">
+        <legend>Spell level</legend>
+        <label>
+          Min
+          <select (change)="onMinLevelChange($event)">
+            @for (level of levels; track level) {
+              <option [value]="level" [selected]="level === shop.minLevel()">
+                {{ level === 0 ? 'Cantrip' : level }}
+              </option>
+            }
+          </select>
+        </label>
+        <label>
+          Max
+          <select (change)="onMaxLevelChange($event)">
+            @for (level of levels; track level) {
+              <option [value]="level" [selected]="level === shop.maxLevel()">
+                {{ level === 0 ? 'Cantrip' : level }}
+              </option>
+            }
+          </select>
+        </label>
+      </fieldset>
+
+      <div class="top-bar__actions">
+        <button
+          type="button"
+          class="button"
+          [disabled]="!shop.isLevelRangeValid()"
+          (click)="shop.openShop()"
+        >
+          <span class="material-icons" aria-hidden="true">store</span>
+          Open Shop
+        </button>
+        <a
+          class="button button--danger"
+          [href]="shop.statBlock().url"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="material-icons" aria-hidden="true">casino</span>
+          Roll Initiative
+        </a>
+      </div>
+    </div>
+
+    @if (!shop.isLevelRangeValid()) {
+      <p class="top-bar__error" role="alert">
+        The minimum spell level can't be higher than the maximum.
+      </p>
+    }
+  </div>
+</header>
